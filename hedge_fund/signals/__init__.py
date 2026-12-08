@@ -12,10 +12,13 @@ from hedge_fund.signals.llm_agent import LLMAgent
 from hedge_fund.signals.lynch import LynchAgent
 from hedge_fund.signals.munger import MungerAgent
 from hedge_fund.signals.pead import PEADModel
+from hedge_fund.signals.trend import DipModel, TrendModel
 
 ALPHA_MODEL_REGISTRY: dict[str, type[AlphaModel]] = {
     # Quant models
     "pead": PEADModel,
+    "trend": TrendModel,
+    "dip": DipModel,
     # LLM investor agents
     "buffett": BuffettAgent,
     "munger": MungerAgent,
@@ -64,6 +67,8 @@ __all__ = [
     "LynchAgent",
     "DruckenmillerAgent",
     "PEADModel",
+    "TrendModel",
+    "DipModel",
     "ALPHA_MODEL_REGISTRY",
     "get_investment_approach",
     "get_horizon_days",

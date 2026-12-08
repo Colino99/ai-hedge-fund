@@ -1,0 +1,15 @@
+# Trend following — systematic, price-only, any asset with a history.
+# Holds what is rising and steps aside from what is falling; the dip model
+# adds to names that pull back inside an uptrend. Long-only, so a falling
+# market moves the sleeve to cash rather than short.
+# Edge claimed: trends persist longer than prices assume.
+name: trend-following
+display_name: Trend Following
+models:
+  - name: trend
+    weight: 2.0
+  - name: dip
+blend:
+  mode: long_only
+  method: conviction_weighted
+  gross_target: 1.0
